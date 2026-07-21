@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log a Workout</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800 font-sans p-8">
+
+    <div class="max-w-md mx-auto bg-white p-6 rounded-xl shadow-sm">
+        
+        <h1 class="text-2xl font-bold text-gray-900 mb-6">
+            Log a Workout
+        </h1>
+
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <!-- Activity -->
+            <div>
+                <label for="id_activity" class="block text-sm font-semibold mb-1">
+                    Activity
+                </label>
+                {{ form.activity }}
+                {% if form.activity.errors %}
+                    <div class="text-red-500 text-sm mt-1">
+                        {{ form.activity.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Duration -->
+            <div>
+                <label for="id_duration" class="block text-sm font-semibold mb-1">
+                    Duration (minutes)
+                </label>
+                {{ form.duration }}
+                {% if form.duration.errors %}
+                    <div class="text-red-500 text-sm mt-1">
+                        {{ form.duration.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Date -->
+            <div>
+                <label for="id_date" class="block text-sm font-semibold mb-1">
+                    Date
+                </label>
+                {{ form.date }}
+                {% if form.date.errors %}
+                    <div class="text-red-500 text-sm mt-1">
+                        {{ form.date.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex items-center gap-4 pt-2">
+                <button type="submit"
+                        class="bg-blue-600 text-white px-5 py-2 rounded-md hover:bg-blue-700 transition">
+                    Save Workout
+                </button>
+
+                <a href="{% url 'workout_list' %}" 
+                   class="text-blue-600 text-sm hover:underline">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
